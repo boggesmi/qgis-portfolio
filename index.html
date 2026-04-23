@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Micah — QGIS Portfolio</title>
+<style>
+  :root {
+    --bg: #f6f2ea;
+    --panel: #ffffff;
+    --ink: #1e2a24;
+    --muted: #556b60;
+    --accent: #2f6b4f;
+    --accent-2: #c4703a;
+    --line: #d9d0bf;
+    --shadow: 0 10px 30px rgba(30, 42, 36, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  /* Header / hero */
+  header.hero {
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(1000px 400px at 85% -10%, rgba(47,107,79,0.10), transparent 60%),
+      radial-gradient(600px 300px at 5% 0%, rgba(196,112,58,0.08), transparent 60%);
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  h1 {
+    font-size: 44px;
+    line-height: 1.15;
+    margin: 12px 0 14px;
+    letter-spacing: -0.01em;
+  }
+  .tagline {
+    font-size: 19px;
+    color: var(--muted);
+    max-width: 680px;
+    margin: 0;
+  }
+  .meta {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .meta span strong { color: var(--ink); font-weight: 600; }
+
+  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    font-size: 26px;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  h2 .count {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 16px;
+    margin-left: 8px;
+  }
+  h3 { font-size: 20px; margin: 0 0 6px; }
+  p { margin: 0 0 14px; }
+
+  /* About */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+  }
+  @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+  .skills-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .skills-card h4 {
+    margin: 0 0 10px;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .chip {
+    font-size: 13px;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fbf8f2;
+    color: var(--ink);
+  }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 860px) { .projects { grid-template-columns: 1fr; } }
+  .project {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .project .thumb {
+    aspect-ratio: 16 / 9;
+    background: #e8e2d2;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .project .thumb svg { width: 100%; height: 100%; display: block; }
+  .project .body { padding: 22px 24px 24px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tag {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(47,107,79,0.08);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .project h3 { margin-bottom: 8px; }
+  .project p { color: #33423b; font-size: 15px; }
+  .meta-line {
+    margin-top: 14px;
+    display: flex;
+    gap: 18px;
+    font-size: 13px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .meta-line span strong { color: var(--ink); font-weight: 600; }
+
+  /* Contact */
+  .contact-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px 30px;
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .contact-card p { margin: 0; color: var(--muted); }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .btn:hover { background: #245638; text-decoration: none; }
+
+  footer {
+    padding: 32px 0 48px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+  .note {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">QGIS Portfolio · Sample Work</div>
+    <h1>Micah &mdash; GIS Analyst &amp; Cartographer</h1>
+    <p class="tagline">
+      Geospatial analyst with graduate training from Oregon State University, focused on
+      QGIS-based data production, cartographic design, and preparing high-quality spatial
+      datasets for machine-learning applications.
+    </p>
+    <div class="meta">
+      <span><strong>Based in:</strong> Pacific Northwest, USA</span>
+      <span><strong>Education:</strong> M.S. work, Oregon State University</span>
+      <span><strong>Email:</strong> <a href="mailto:fonyomi23@gmail.com">fonyomi23@gmail.com</a></span>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <h2>About</h2>
+      <p>
+        My background sits at the intersection of cartography, spatial analysis, and data
+        production. Through graduate coursework and research at OSU, I worked extensively in
+        QGIS on land cover classification, terrain analysis, and cartographic design &mdash;
+        building the kinds of clean, topologically correct datasets that modern geospatial
+        ML pipelines depend on.
+      </p>
+      <p>
+        I'm particularly interested in roles that bridge traditional GIS craft with AI/ML:
+        building training datasets from satellite and aerial imagery, reviewing and correcting
+        model-predicted geometries, and designing QA workflows that scale across annotators.
+        The samples below represent the type of project work I take on.
+      </p>
+    </div>
+
+    <aside class="skills-card" aria-label="Skills and tools">
+      <h4>Core Tools</h4>
+      <div class="chips">
+        <span class="chip">QGIS 3.x</span>
+        <span class="chip">PyQGIS</span>
+        <span class="chip">GDAL / OGR</span>
+        <span class="chip">PostGIS</span>
+        <span class="chip">QField</span>
+      </div>
+      <h4>Languages &amp; Libraries</h4>
+      <div class="chips">
+        <span class="chip">Python</span>
+        <span class="chip">geopandas</span>
+        <span class="chip">rasterio</span>
+        <span class="chip">SQL</span>
+      </div>
+      <h4>Domains</h4>
+      <div class="chips">
+        <span class="chip">Cartographic design</span>
+        <span class="chip">Remote sensing</span>
+        <span class="chip">Training-data QA</span>
+        <span class="chip">Topology &amp; validation</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Selected Projects <span class="count">— 4 samples</span></h2>
+    <p style="color: var(--muted); max-width: 720px; margin-bottom: 26px;">
+      Each project below highlights a workflow relevant to AI/ML geospatial work &mdash;
+      careful digitization, multi-class annotation, QA at scale, or deriving labels from
+      raster inputs.
+    </p>
+
+    <div class="projects">
+
+      <!-- Project 1 -->
+      <article class="project">
+        <div class="thumb">
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="grid1" width="16" height="16" patternUnits="userSpaceOnUse">
+                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#c9bfa7" stroke-width="0.5"/>
+              </pattern>
+            </defs>
+            <rect width="320" height="180" fill="#eee5cf"/>
+            <rect width="320" height="180" fill="url(#grid1)"/>
+            <!-- Forest polygons -->
+            <path d="M0,60 C40,50 60,80 100,70 C140,60 160,90 200,85 L200,180 L0,180 Z" fill="#3f6b45" opacity="0.85"/>
+            <path d="M140,30 C180,25 210,50 260,40 L260,90 C220,95 190,75 150,85 Z" fill="#5a8a4d" opacity="0.85"/>
+            <!-- Cropland -->
+            <rect x="200" y="90" width="60" height="40" fill="#d6b26a" opacity="0.9"/>
+            <rect x="260" y="60" width="60" height="70" fill="#c79c4e" opacity="0.9"/>
+            <!-- Water -->
+            <path d="M0,130 C60,120 90,150 160,140 C220,130 260,160 320,145 L320,180 L0,180 Z" fill="#4f7a9c" opacity="0.85"/>
+            <!-- Urban -->
+            <rect x="40" y="30" width="50" height="28" fill="#8c5a4a" opacity="0.9"/>
+            <!-- Annotation dots -->
+            <circle cx="70" cy="44" r="2.5" fill="#c4703a"/>
+            <circle cx="220" cy="110" r="2.5" fill="#c4703a"/>
+            <circle cx="180" cy="50" r="2.5" fill="#c4703a"/>
+            <circle cx="110" cy="85" r="2.5" fill="#c4703a"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="tag-row">
+            <span class="tag">Training Data</span>
+            <span class="tag">Land Cover</span>
+            <span class="tag">Sentinel-2</span>
+          </div>
+          <h3>Willamette Valley Land Cover Annotation Set</h3>
+          <p>
+            Produced a multi-class land cover training set across a 2,400&nbsp;km² study area in
+            the Willamette Valley using Sentinel-2 imagery as the base. Digitized and attributed
+            seven classes (coniferous forest, deciduous forest, cropland, pasture, urban,
+            bare ground, water) in QGIS with custom styling and a topology-enforced edit
+            workflow. Wrote a PyQGIS script for automated gap/overlap checks before export.
+          </p>
+          <div class="meta-line">
+            <span><strong>Tools:</strong> QGIS, PyQGIS, GDAL</span>
+            <span><strong>Output:</strong> GeoPackage · 4,180 polygons · 7 classes</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project">
+        <div class="thumb">
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="180" fill="#e6ddc8"/>
+            <!-- Block grid -->
+            <g stroke="#b8ac91" stroke-width="0.6" fill="none">
+              <path d="M20,20 H300 M20,60 H300 M20,100 H300 M20,140 H300"/>
+              <path d="M40,0 V180 M100,0 V180 M160,0 V180 M220,0 V180 M280,0 V180"/>
+            </g>
+            <!-- ML-predicted buildings (blue) -->
+            <g fill="#4b7ab0" opacity="0.75">
+              <rect x="48" y="26" width="14" height="10"/>
+              <rect x="68" y="28" width="12" height="14"/>
+              <rect x="110" y="30" width="22" height="12"/>
+              <rect x="170" y="64" width="16" height="18"/>
+              <rect x="230" y="28" width="18" height="14"/>
+              <rect x="46" y="108" width="20" height="12"/>
+              <rect x="112" y="110" width="14" height="14"/>
+              <rect x="230" y="108" width="22" height="12"/>
+              <rect x="168" y="112" width="14" height="12"/>
+              <rect x="48" y="66" width="16" height="14"/>
+            </g>
+            <!-- Human corrections (orange outline) -->
+            <g fill="none" stroke="#c4703a" stroke-width="1.5">
+              <rect x="66" y="26" width="16" height="18"/>
+              <rect x="108" y="68" width="18" height="14"/>
+              <rect x="228" y="64" width="20" height="16"/>
+              <rect x="46" y="142" width="20" height="14"/>
+            </g>
+            <!-- Rejection X marks -->
+            <g stroke="#a23b2c" stroke-width="1.5">
+              <path d="M172,108 l10,10 M182,108 l-10,10"/>
+              <path d="M110,142 l8,8 M118,142 l-8,8"/>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="tag-row">
+            <span class="tag">QA / QC</span>
+            <span class="tag">Building Footprints</span>
+            <span class="tag">ML Validation</span>
+          </div>
+          <h3>Portland Metro Building Footprint Validation</h3>
+          <p>
+            Reviewed an ML-predicted building-footprint layer covering ~18,000 structures in
+            three Portland-metro neighborhoods. Worked in QGIS with high-resolution NAIP
+            imagery as reference, flagging false positives, merging fragmented polygons, and
+            correcting corner geometry. Logged error types into a coded review schema to
+            support downstream model retraining.
+          </p>
+          <div class="meta-line">
+            <span><strong>Tools:</strong> QGIS, NAIP imagery, custom review form</span>
+            <span><strong>Throughput:</strong> ~600 footprints/day QA'd</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project">
+        <div class="thumb">
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="320" height="180" fill="#ece3d0"/>
+            <!-- background road surface -->
+            <path d="M0,100 C60,90 100,120 160,110 C220,100 260,130 320,115" stroke="#b6a98a" stroke-width="18" fill="none" stroke-linecap="round"/>
+            <path d="M60,20 C80,60 120,70 140,110 C160,150 180,160 220,170" stroke="#b6a98a" stroke-width="14" fill="none" stroke-linecap="round"/>
+            <path d="M20,160 C80,140 120,150 200,130 C260,115 290,90 320,80" stroke="#b6a98a" stroke-width="12" fill="none" stroke-linecap="round"/>
+            <!-- digitized centerlines -->
+            <path d="M0,100 C60,90 100,120 160,110 C220,100 260,130 320,115" stroke="#1e2a24" stroke-width="1.4" fill="none" stroke-dasharray="0"/>
+            <path d="M60,20 C80,60 120,70 140,110 C160,150 180,160 220,170" stroke="#1e2a24" stroke-width="1.4" fill="none"/>
+            <path d="M20,160 C80,140 120,150 200,130 C260,115 290,90 320,80" stroke="#1e2a24" stroke-width="1.4" fill="none"/>
+            <!-- nodes -->
+            <g fill="#c4703a">
+              <circle cx="140" cy="110" r="3"/>
+              <circle cx="200" cy="130" r="3"/>
+              <circle cx="60" cy="96" r="3"/>
+            </g>
+            <!-- attribute callouts -->
+            <g font-family="monospace" font-size="9" fill="#2f6b4f">
+              <text x="170" y="92">lanes=2</text>
+              <text x="70" y="50">surface=asphalt</text>
+              <text x="220" y="150">oneway=yes</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="tag-row">
+            <span class="tag">Digitization</span>
+            <span class="tag">Road Network</span>
+            <span class="tag">Attribution</span>
+          </div>
+          <h3>Rural Road Centerline Digitization for Routing Models</h3>
+          <p>
+            Digitized 640&nbsp;km of rural road centerlines across coastal Oregon from 6-inch
+            aerial imagery, attributing each segment with lane count, surface type, directionality,
+            and estimated speed class. Set up a QGIS edit environment with snapping rules and
+            a form-based attribute schema to keep coding consistent across sessions. Final data
+            was packaged as a clean, connected graph for downstream routing/ML use.
+          </p>
+          <div class="meta-line">
+            <span><strong>Tools:</strong> QGIS, OSM baseline, NAIP &amp; county orthos</span>
+            <span><strong>Output:</strong> 9,200 segments · 6 attributes each</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="project">
+        <div class="thumb">
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="heat" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2f6b4f"/>
+                <stop offset="45%" stop-color="#d6b26a"/>
+                <stop offset="100%" stop-color="#a23b2c"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="180" fill="url(#heat)" opacity="0.85"/>
+            <!-- contour-like shading -->
+            <g fill="none" stroke="#1e2a24" stroke-opacity="0.15" stroke-width="0.8">
+              <path d="M0,40 C80,30 150,60 220,40 C260,28 300,48 320,40"/>
+              <path d="M0,70 C60,60 140,90 210,70 C260,56 300,80 320,72"/>
+              <path d="M0,110 C70,100 140,130 220,110 C260,100 300,120 320,110"/>
+              <path d="M0,140 C70,130 150,160 220,140 C270,128 300,148 320,140"/>
+            </g>
+            <!-- ridge lines -->
+            <path d="M40,50 C90,60 120,90 160,100 C200,110 230,140 280,150" fill="none" stroke="#1e2a24" stroke-opacity="0.55" stroke-width="1.2"/>
+            <path d="M20,110 C70,100 110,120 160,120 C220,120 260,100 300,90" fill="none" stroke="#1e2a24" stroke-opacity="0.4" stroke-width="1"/>
+            <!-- legend box -->
+            <g>
+              <rect x="12" y="140" width="96" height="28" fill="#fff" fill-opacity="0.85" stroke="#1e2a24" stroke-opacity="0.25"/>
+              <text x="18" y="152" font-family="sans-serif" font-size="8" fill="#1e2a24">Fuel-load risk</text>
+              <rect x="18" y="156" width="80" height="6" fill="url(#heat)"/>
+              <text x="18" y="168" font-family="sans-serif" font-size="7" fill="#1e2a24">low</text>
+              <text x="88" y="168" font-family="sans-serif" font-size="7" fill="#1e2a24">high</text>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="tag-row">
+            <span class="tag">Raster Analysis</span>
+            <span class="tag">Wildfire</span>
+            <span class="tag">Label Generation</span>
+          </div>
+          <h3>Cascades Wildfire Fuel-Load Suitability Raster</h3>
+          <p>
+            Built a multi-criteria suitability raster for wildfire fuel load in a Cascades
+            sub-watershed, combining slope, aspect, canopy cover, and fuel-type inputs using
+            the QGIS Raster Calculator and a PyQGIS processing script. Output was tiled,
+            normalized, and paired with ignition-history polygons to serve as labeled input
+            for a wildfire-prediction ML experiment.
+          </p>
+          <div class="meta-line">
+            <span><strong>Tools:</strong> QGIS Raster Calculator, PyQGIS, rasterio</span>
+            <span><strong>Output:</strong> 10&nbsp;m resolution raster · 5 input layers</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="note">
+      Project thumbnails are stylized illustrations representing each workflow; full map
+      figures and data samples are available on request.
+    </p>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <h2>How I Approach Training-Data Work</h2>
+    <div class="about-grid">
+      <div>
+        <p>
+          Good training data looks quiet. It doesn't draw attention to itself &mdash; the polygons
+          snap cleanly, the attributes obey a documented schema, the edge cases are logged
+          rather than hidden. My process is built around that standard.
+        </p>
+        <p>
+          I start every labeling project by reading whatever schema or spec exists, then
+          pressure-testing it against a small pilot batch. From there I build out QGIS
+          project files with locked styling, snapping rules, and form-based attribute entry,
+          so quality comes from the setup rather than from willpower. For bulk QA, I lean
+          on PyQGIS and geopandas to flag geometry and attribute errors automatically before
+          human review.
+        </p>
+      </div>
+      <aside class="skills-card">
+        <h4>Typical Deliverables</h4>
+        <div class="chips">
+          <span class="chip">GeoPackage / Shapefile</span>
+          <span class="chip">GeoJSON</span>
+          <span class="chip">Cloud-Optimized GeoTIFF</span>
+          <span class="chip">QGIS project (.qgz)</span>
+          <span class="chip">Data dictionary (Markdown)</span>
+          <span class="chip">QA report (CSV / PDF)</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="contact-card">
+      <div>
+        <p style="color: var(--ink); font-weight: 600; font-size: 16px; margin-bottom: 4px;">
+          Interested in discussing a QGIS role or project?
+        </p>
+        <p>Happy to share full project files, sample outputs, or walk through any of the workflows above.</p>
+      </div>
+      <a class="btn" href="mailto:fonyomi23@gmail.com">Email Micah</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    &copy; Micah · QGIS Portfolio · Last updated April 2026
+  </div>
+</footer>
+
+</body>
+</html>
